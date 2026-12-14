@@ -69,5 +69,28 @@ def success():
     return render_template("success.html")
 
 
+# ---------- To-Do backend API ----------
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
+    # Accept data from the To-Do form or as JSON
+    data = request.get_json(silent=True) or request.form
+    item_name = data.get("itemName", "").strip()
+    item_description = data.get("itemDescription", "").strip()
+
+    if not item_name or not item_description:
+        return jsonify({"error": "itemName and itemDescription are required."}), 400
+
+    try:
+        if not MONGO_URI:
+            raise RuntimeError("MONGO_URI is not set. Add it to the .env file.")
+        client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
+        todo_items = client[DB_NAME]["todo_items"]
+        result = todo_items.insert_one({"itemName": item_name, "itemDescription": item_description})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+    return jsonify({"message": "To-Do item saved successfully", "id": str(result.inserted_id)}), 201
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
