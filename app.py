@@ -35,6 +35,12 @@ def api():
     return jsonify(data)
 
 
+# ---------- To-Do page ----------
+@app.route("/todo")
+def todo():
+    return render_template("todo.html")
+
+
 # ---------- Form -> MongoDB Atlas ----------
 @app.route("/", methods=["GET", "POST"])
 def form():

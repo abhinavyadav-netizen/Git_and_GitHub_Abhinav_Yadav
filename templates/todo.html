@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <h1>To-Do Page</h1>
+
+        <form method="POST" action="/submittodoitem">
+            <label for="itemName">Item Name</label>
+            <input type="text" id="itemName" name="itemName">
+
+            <label for="itemDescription">Item Description</label>
+            <input type="text" id="itemDescription" name="itemDescription">
+
+            <button type="submit">Add To-Do</button>
+        </form>
+    </div>
+</body>
+</html>
